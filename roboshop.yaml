@@ -2,8 +2,7 @@
   hosts: local
   connection: local
   vars:
-    instances: ["mongodb", "redis", "mysql", "rabbitmq"]
-    action: create
+    instances: ["catalogue", "user", "cart", "shipping", "payment", "frontend"]   action: create
     domain_name: balasani.online
     ami_id: ami-0055977a6e828a4f4
   tasks:
