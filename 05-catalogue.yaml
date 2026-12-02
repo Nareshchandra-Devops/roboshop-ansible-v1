@@ -2,11 +2,11 @@
   hosts: catalogue
   become: yes
   tasks:
-  - name: disable defualt nodejs
-    command: dnf module disable nodejs -y 
+  - name: disable default nodejs
+    command: dnf module disable nodejs -y
 
-  - name: enable nodejs
-    command: dnf module enable nodejs:24 -y 
+  - name: enable nodejs24
+    command: dnf module enable nodejs:24 -y
 
   - name: install nodejs
     dnf:
@@ -15,12 +15,12 @@
 
   - name: create roboshop system user
     user:
-     user: roboshop
-     create_home: false
-     home: /app
-     system: true
-     shell: /sbin/nologin
-     comment: "roboshop system user"
+      name: roboshop
+      create_home: false
+      home: /app
+      system: true
+      shell: /sbin/nologin
+      comment: "roboshop system user"
 
   - name: remove existing app directory
     file:
@@ -37,29 +37,29 @@
       path: /app
       state: directory
 
-  - name: downalod catalogue application
+  - name: download catalogue application
     get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
       dest: /tmp/catalogue.zip
 
   - name: unzip catalogue
     unarchive:
-      src: /temp/catalogue.zip
+      src: /tmp/catalogue.zip
       dest: /app
       remote_src: yes
 
   - name: install dependencies
     community.general.npm:
       path: /app
-
+  
   - name: copy catalogue service
     template:
       src: catalogue.service.j2
-      dest: /etc/yum.repos.d/catalogue.service
+      dest: /etc/systemd/system/catalogue.service
 
   - name: copy mongo repo
-    copy: 
-      src: mango.repo
+    copy:
+      src: mongo.repo
       dest: /etc/yum.repos.d/mongo.repo
 
   - name: install mongodb client
@@ -73,7 +73,7 @@
 
   - name: print product_count
     debug:
-      msg: "{{ product_codes }}"
+      msg: "{{ product_count }}"
 
   - name: load the products
     shell: mongosh --host "{{ mongodb_host }}" < /app/db/master-data.js
