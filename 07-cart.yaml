@@ -2,14 +2,14 @@
   hosts: cart
   become: yes
   tasks:
-  - name: disable defualt nodejs
+  - name: disable default nodejs
     command: dnf module disable nodejs -y
 
-  - name: enable nodejs
-    command: dnf module enable nodejs:24 -y 
+  - name: enable nodejs24
+    command: dnf module enable nodejs:24 -y
 
   - name: install nodejs
-    dnf: 
+    dnf:
       name: nodejs
       state: present
 
@@ -37,7 +37,7 @@
       path: /app
       state: directory
 
-  - name: dowanlod cart application
+  - name: download cart application
     get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{ app_version }}.zip
       dest: /tmp/cart.zip
@@ -51,7 +51,7 @@
   - name: install dependencies
     community.general.npm:
       path: /app
-
+  
   - name: copy cart service
     template:
       src: cart.service.j2
