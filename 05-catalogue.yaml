@@ -29,8 +29,8 @@
 
   - name: remove catalogue.zip
     file:
-      path: /temp/catalogue.zip
-      sate: absent
+      path: /tmp/catalogue.zip
+      state: absent
 
   - name: create app directory
     file:
