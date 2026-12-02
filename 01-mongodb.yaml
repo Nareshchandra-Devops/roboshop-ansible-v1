@@ -6,6 +6,7 @@
     copy:
       src: mongo.repo
       dest: /etc/yum.repos.d/mongo.repo
+      
   - name: install mongodb server
     package:
       name: mongodb-org
@@ -16,11 +17,13 @@
       name: mongod 
       state: started
       enabled: yes
+
   - name: allow remote connections
     replace:
-    path: /etc/mongod.conf
-    regexp: '127.0.0.1'
-    replace: '0.0.0.0'
+      path: /etc/mongod.conf
+      regexp: '127.0.0.1'
+      replace: '0.0.0.0'
+
   - name: restart mongod
     service:
       name: mongod
