@@ -53,7 +53,7 @@
       path: /app
 
   - name: copy catalogue service
-    temaplate:
+    template:
       src: catalogue.service.j2
       dest: /etc/yum.repos.d/catalogue.service
 
