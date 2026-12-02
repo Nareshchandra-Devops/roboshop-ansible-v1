@@ -40,7 +40,7 @@
   - name: downalod catalogue application
     get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
-      path: /temp/catalogue.zip
+      dest: /tmp/catalogue.zip
 
   - name: unzip catalogue
     unarchive:
